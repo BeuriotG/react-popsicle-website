@@ -20,6 +20,8 @@ export default function Prestations() {
             alt="Le trio en intérieur"
             src={ImgPrestation}
             sizes="(max-width: 900px) 100vw, 33vw"
+            loading="eager"
+            fetchPriority="high"
             style={{ objectFit: "contain", height: "100%" }}
             placeholder="blur"
             quality={80}

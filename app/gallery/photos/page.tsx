@@ -43,7 +43,7 @@ export default function PhotosPage() {
       <h1 className="sr-only">Galerie photos</h1>
       <GalleryTabs active="photos" />
       <article className={styles.gridPhoto}>
-        {images.map((img) => (
+        {images.map((img, index) => (
           <div
             key={img.src.src}
             className={img.col === 2 ? styles.col2 : styles.col1}
@@ -52,6 +52,9 @@ export default function PhotosPage() {
               src={img.src}
               alt={img.alt}
               sizes={img.col === 2 ? SIZES[2] : SIZES[1]}
+              // The first row is visible on arrival: load it right away.
+              loading={index < 2 ? "eager" : "lazy"}
+              fetchPriority={index < 2 ? "high" : "auto"}
               style={{ objectFit: "contain", height: "auto", width: "100%" }}
               quality={80}
               placeholder="blur"

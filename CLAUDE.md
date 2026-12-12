@@ -12,7 +12,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - All copy and image `alt` text are in French.
 - `@/*` maps to the repo root (there is no `src/`), so imports look like `@/public/...` and `@/app/...`.
-- Images are imported as modules from `@/public/<page>/` (not referenced by URL string) so `next/image` can optimize them, with `quality={80}` and `placeholder="blur"`. Always give a `sizes` matching the CSS layout: the originals are up to 5000 px / 4 MB, and without `sizes` the browser downloads near-full-size files.
+- Images are imported as modules from `@/public/<page>/` (not referenced by URL string) so `next/image` can optimize them (served as AVIF, WebP fallback), with `quality={80}` and `placeholder="blur"`.
+  - Always give a `sizes` matching the CSS layout; without it the browser downloads near-full-size files.
+  - Images visible on arrival get `loading="eager"` and `fetchPriority="high"`; the rest stay lazy.
+  - Source photos are capped at 2560 px on the long side (WebP, quality 90). Shrink new photos from the client before adding them: originals arrive at up to 5000 px / 4 MB.
 - Tailwind v4 has no config file; theme tokens go in the `@theme inline` block of `app/globals.css`.
 - Use the font helper classes from `app/globals.css` (`cinzelDecorative`, `quattrocento`, `font-cinzel`, `font-quattrocento`) rather than redefining fonts.
 - Add `"use client"` only to interactive components; pages stay server components.

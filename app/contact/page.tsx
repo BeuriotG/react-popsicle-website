@@ -20,6 +20,8 @@ export default function ContactPage() {
       <Image
         src={ImgContact}
         sizes="(max-width: 480px) 100vw, 450px"
+        loading="eager"
+        fetchPriority="high"
         alt="Betty tient un téléphone"
         placeholder="blur"
         quality={80}

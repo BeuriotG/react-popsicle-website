@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   images: {
     // Every <Image> uses quality={80}; Next 16 only allows 75 by default.
     qualities: [80],
+    // AVIF first (about 40 % lighter than WebP here), WebP for older browsers.
+    formats: ["image/avif", "image/webp"],
   },
   // The gallery used to be one page with ?tab=photos|videos: keep old links working.
   async redirects() {
