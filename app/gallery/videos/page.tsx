@@ -19,6 +19,7 @@ export default function VideosPage() {
           className={styles.video}
           src="https://www.youtube-nocookie.com/embed/8MeUDONDnE4"
           title="Les Popsicle Sisters - Teaser 2025"
+          loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         ></iframe>
@@ -26,6 +27,7 @@ export default function VideosPage() {
           className={styles.video}
           src="https://www.youtube-nocookie.com/embed/osNPR_eocTE"
           title="Backstage - Présentation des Popsicle sister, un trio vocal swing/jazz"
+          loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         ></iframe>

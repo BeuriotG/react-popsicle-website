@@ -28,8 +28,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Gotchas
 
 - `images.qualities: [80]` in `next.config.ts` must stay in sync with the `quality` prop: Next 16 only allows the listed values and silently rounds others to the closest one.
-- The mobile breakpoint is `900px`, set in two places: the navbar decides it in JS (`window.innerWidth <= 900`), and the CSS modules use `@media (max-width: 900px)`. Change both together.
-- The `*:Zone.Identifier` files under `public/` are Windows download metadata, not assets.
+- The navbar lives in the root layout and is never re-mounted on navigation: any open/closed state in it must be reset when the pathname changes (see `navbar.tsx`).
 
 ## Secrets
 

@@ -9,7 +9,10 @@ import ImgCarouselGallery from "@/public/home/Lien_Galerie.webp";
 import ImgCarouselContact from "@/public/home/Lien_Contact.webp";
 
 export default function EmblaCarousel() {
-  const [emblaRef] = useEmblaCarousel({ loop: true }, [Autoplay()]);
+  const [emblaRef] = useEmblaCarousel({ loop: true }, [
+    // Keep sliding after the visitor swipes (Embla stops for good by default).
+    Autoplay({ stopOnInteraction: false }),
+  ]);
 
   return (
     <article className={styles.embla} ref={emblaRef}>

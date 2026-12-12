@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 0.5fr 2fr 2fr;
   align-items: center;
-  width: 100vw;
+  width: 100%;
   height: 70px;
   margin: 3em 0 6em 0;
   background: antiquewhite;
@@ -18,9 +18,18 @@
   padding-right: 2em;
 }
 
+/* GALERIE + its Photos/Vidéos dropdown (desktop) */
+.gallery {
+  position: relative;
+}
+
 .dropdown {
+  display: none;
   position: absolute;
-  display: flex;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
   flex-direction: column;
   justify-content: space-around;
   padding: 1.5em 1em;
@@ -34,10 +43,19 @@
   }
 }
 
+.gallery:hover .dropdown,
+.gallery:focus-within .dropdown {
+  display: flex;
+}
+
 .h1 {
   display: flex;
   justify-content: center;
   font-size: 3em;
+}
+
+.h1 a {
+  white-space: nowrap;
 }
 
 .menu {
@@ -70,7 +88,8 @@
     display: none;
   }
 
-  .navbar_links_mobile {
+  /* Mobile menu, opened with the hamburger button */
+  .navbar_links.open {
     display: flex;
     flex-direction: column;
 
@@ -78,20 +97,33 @@
     top: 4.4em;
     right: 0;
     gap: 0;
-    width: 25vw;
+    padding-right: 0;
+    width: max-content;
+    min-width: 25vw;
     background: antiquewhite;
     border: solid 1px black;
+    z-index: 10;
   }
 
-  .navbar_links_mobile a {
+  .navbar_links.open a {
+    display: block;
     text-align: center;
 
     font-size: 0.9em;
     height: 30px;
+    padding: 0 0.6em;
     border: solid 1px black;
   }
 
+  /* Shrinks with the screen so the brand stays on one line. */
   .h1 {
-    font-size: 2em;
+    font-size: clamp(1.2em, 6vw, 2em);
+  }
+
+  /* On mobile, GALERIE goes straight to the photos; the tabs lead to the videos. */
+  .gallery .dropdown,
+  .gallery:hover .dropdown,
+  .gallery:focus-within .dropdown {
+    display: none;
   }
 }

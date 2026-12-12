@@ -57,8 +57,4 @@
   .grid img {
     max-height: 300px;
   }
-
-  .video {
-    grid-column: 1;
-  }
 }
