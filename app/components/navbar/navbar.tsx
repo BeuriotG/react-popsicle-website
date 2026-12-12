@@ -25,9 +25,6 @@ export default function NavBar() {
     const checkSize = () => {
       setIsMobile(window.innerWidth <= 900);
     };
-    if (window.innerWidth > 900) {
-      setIsOpen(false);
-    }
 
     checkSize();
     window.addEventListener("resize", checkSize);

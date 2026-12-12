@@ -8,7 +8,7 @@ import ImgGallery5 from "@/public/gallery/Galerie5.webp";
 import ImgGallery6 from "@/public/gallery/Galerie6.webp";
 import ImgGallery7 from "@/public/gallery/Galerie7.webp";
 import styles from "./gallery.module.css";
-import { useState, Suspense, useEffect } from "react";
+import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
 export default function GalleryPage() {
@@ -19,14 +19,15 @@ export default function GalleryPage() {
   );
 }
 function Gallery() {
-  const searchParams = useSearchParams();
+  const tab = useSearchParams().get("tab");
 
-  const [photo, setPhoto] = useState(true);
-
-  useEffect(() => {
-    const tab = searchParams.get("tab");
-    setPhoto(tab === "photos" ? true : false);
-  }, [searchParams]);
+  // Follow the URL's tab, but let the buttons switch it locally.
+  const [photo, setPhoto] = useState(tab === "photos");
+  const [prevTab, setPrevTab] = useState(tab);
+  if (tab !== prevTab) {
+    setPrevTab(tab);
+    setPhoto(tab === "photos");
+  }
 
   const images = [
     {

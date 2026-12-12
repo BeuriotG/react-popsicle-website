@@ -1,11 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-};
-
-module.exports = {
   images: {
+    // Every <Image> uses quality={80}; Next 16 only allows 75 by default.
     qualities: [80],
   },
 };

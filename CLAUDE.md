@@ -4,8 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Verification
 
-- No tests, CI or pre-commit hooks: `npm run lint` is the only check (it prints a `next lint` deprecation notice, which is expected).
-- `npm run export` is stale: `next export` was removed in Next 15. A static export would need `output: "export"` in `next.config.ts`.
+- No tests, CI or pre-commit hooks. Run `npm run lint` (ESLint CLI) and `npm run build` (type check): since Next 16, `next build` no longer lints.
+- Node 26 is pinned (`.nvmrc`, `engines.node`, which Vercel follows): run `nvm use` first.
+- ESLint stays on 9 and TypeScript on 6.0: `eslint-config-next` and its plugins don't accept ESLint 10 or TypeScript ≥ 6.1 yet. Check their peer ranges before bumping either.
 
 ## Conventions
 
@@ -18,7 +19,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Gotchas
 
-- `next.config.ts` has both `export default nextConfig` (empty) and a stray `module.exports = { images: { qualities: [80] } }`. Be careful editing it: it is unclear which one Next actually uses.
+- `images.qualities: [80]` in `next.config.ts` must stay in sync with the `quality` prop: Next 16 only allows the listed values and silently rounds others to the closest one.
 - Gallery tabs: only `?tab=photos` shows photos; a missing or unknown `tab` shows **videos**. The navbar links to `/gallery?tab=photos`, but the home carousel links to bare `/gallery`, so it opens on videos.
 - `app/gallery/page.tsx` is fully client-side because of `useSearchParams`, and must stay wrapped in `<Suspense>`.
 - The mobile breakpoint is `900px`, set in two places: the navbar decides it in JS (`window.innerWidth <= 900`), and the CSS modules use `@media (max-width: 900px)`. Change both together.
