@@ -10,6 +10,9 @@ export default function Home() {
         <Image
           src={ImgAcceuil}
           alt="Le trio pose en intérieur autour d'un amplificateur d'époque"
+          sizes="(max-width: 900px) 100vw, 50vw"
+          loading="eager"
+          fetchPriority="high"
           quality={80}
           placeholder="blur"
           style={{ objectFit: "contain" }}

@@ -7,20 +7,25 @@
   align-items: center;
   gap: 3em;
   margin: 5em 0;
-  button {
+  a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     background-color: antiquewhite;
     border-radius: 10px;
     width: 10%;
     height: 100%;
-  }
-  button:hover {
-    cursor: pointer;
-    background-color: rgba(250, 235, 215, 0.7);
-  }
-  h2 {
     font-weight: 900;
     font-size: 24px;
     color: black;
+  }
+  a:hover {
+    background-color: rgba(250, 235, 215, 0.7);
+  }
+  a.activeTab {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
   }
 }
 
@@ -41,7 +46,7 @@
 }
 
 .gridVideo {
-  width: 100vw;
+  width: 100%;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -68,17 +73,14 @@
     grid-column: span 1 !important;
   }
 
-  .grid img {
-    max-height: 400px;
-  }
   .gridVideo {
-    width: 100vw;
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     padding: 3em;
-    gap: 1 em;
+    gap: 1em;
   }
 
   .video {
@@ -97,20 +99,9 @@
     gap: 3em;
     margin: 0.1em 0;
     padding: 0 0.2em;
-    button {
-      background-color: antiquewhite;
-      border-radius: 10px;
+    a {
       width: 90%;
-      height: 100%;
-    }
-    button:hover {
-      cursor: pointer;
-      background-color: rgba(250, 235, 215, 0.7);
-    }
-    h2 {
-      font-weight: 900;
       font-size: 0.8em;
-      color: black;
     }
   }
 }

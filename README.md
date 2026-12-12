@@ -22,11 +22,11 @@ The goal was to create a smooth and engaging browsing experience while keeping s
 🛠️ Tech Stack
 Languages
 
-JavaScript
+TypeScript
 
 HTML
 
-CSS
+CSS (CSS Modules and Tailwind CSS)
 
 Frameworks & Libraries
 
@@ -40,7 +40,7 @@ Image & video optimization
 
 Performance improvements
 
-Animation libraries (used mainly for homepage transitions and carousel effects)
+Embla Carousel — for the homepage carousel
 
 🚀 Deployment
 

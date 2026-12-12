@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 0.5fr 2fr 2fr;
   align-items: center;
-  width: 100vw;
+  width: 100%;
   height: 70px;
   margin: 3em 0 6em 0;
   background: antiquewhite;
@@ -18,9 +18,18 @@
   padding-right: 2em;
 }
 
+/* GALERIE + its Photos/Vidéos dropdown (desktop) */
+.gallery {
+  position: relative;
+}
+
 .dropdown {
+  display: none;
   position: absolute;
-  display: flex;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
   flex-direction: column;
   justify-content: space-around;
   padding: 1.5em 1em;
@@ -34,13 +43,23 @@
   }
 }
 
+.gallery:hover .dropdown,
+.gallery:focus-within .dropdown {
+  display: flex;
+}
+
 .h1 {
   display: flex;
   justify-content: center;
   font-size: 3em;
 }
 
-.menu {
+.h1 a {
+  white-space: nowrap;
+}
+
+.menu,
+.backdrop {
   display: none;
 }
 
@@ -53,45 +72,138 @@
 @media (max-width: 900px) {
   .navbar {
     grid-template-columns: 0.5fr 2fr 0.5fr;
+    /* Keeps the bar and its panel above the backdrop. */
+    z-index: 30;
   }
 
+  /* Shrinks with the screen so the brand stays on one line. */
+  .h1 {
+    font-size: clamp(1.2em, 6vw, 2em);
+  }
+
+  /* Menu button: 48 x 48 px touch target (Material 48dp, Apple 44pt, WCAG 2.5.5). */
   .menu {
     display: flex;
+    align-items: center;
     justify-content: center;
-    font-size: 1.5em;
-    width: 40px;
+    justify-self: end;
+    width: 48px;
+    height: 48px;
+    margin-right: 0.5rem;
+    font-size: 1.75rem;
+    border-radius: 8px;
+    cursor: pointer;
   }
 
-  .menu:hover {
-    cursor: pointer;
+  .menu:focus-visible {
+    outline: 2px solid var(--background);
+    outline-offset: 2px;
   }
 
   .navbar_links {
     display: none;
   }
 
-  .navbar_links_mobile {
+  /* Full-width panel under the bar */
+  .navbar_links.open {
     display: flex;
     flex-direction: column;
-
     position: absolute;
-    top: 4.4em;
+    top: 100%;
+    left: 0;
     right: 0;
     gap: 0;
-    width: 25vw;
+    padding: 0.25rem 0 0.75rem;
     background: antiquewhite;
-    border: solid 1px black;
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+    animation: menu-open 200ms ease-out;
   }
 
-  .navbar_links_mobile a {
-    text-align: center;
-
-    font-size: 0.9em;
-    height: 30px;
-    border: solid 1px black;
+  .navbar_links.open a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0 1.5rem;
+    font-size: 1.2rem;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
   }
 
-  .h1 {
-    font-size: 2em;
+  .navbar_links.open > a:last-child {
+    border-bottom: none;
+  }
+
+  /* Current page: burgundy bar on the left (aria-current for screen readers) */
+  .navbar_links.open a[aria-current="page"] {
+    box-shadow: inset 4px 0 0 var(--background);
+  }
+
+  .navbar_links.open a:focus-visible {
+    outline: 2px solid var(--background);
+    outline-offset: -4px;
+  }
+
+  /* No hover dropdown on mobile... */
+  .gallery .dropdown,
+  .gallery:hover .dropdown,
+  .gallery:focus-within .dropdown {
+    display: none;
+  }
+
+  /* ...but Photos / Vidéos are listed under GALERIE in the open panel. */
+  .navbar_links.open .dropdown {
+    display: flex;
+    flex-direction: column;
+    position: static;
+    transform: none;
+    padding: 0;
+    gap: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .navbar_links.open .dropdown a {
+    min-height: 48px;
+    padding: 0 1.5rem 0 3rem;
+    font-size: 1.05rem;
+    border-radius: 0;
+    background: none;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    background: rgba(0, 0, 0, 0.4);
+    animation: backdrop-in 200ms ease-out;
+  }
+}
+
+@keyframes menu-open {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar_links.open,
+  .backdrop {
+    animation: none;
   }
 }
