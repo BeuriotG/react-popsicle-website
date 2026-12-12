@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Don't let `next dev` write AGENTS.md (docs pointer is in CLAUDE.md instead).
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   images: {
     // Every <Image> uses quality={80}; Next 16 only allows 75 by default.
     qualities: [80],

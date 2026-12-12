@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - No tests, CI or pre-commit hooks. Run `npm run lint` (ESLint CLI) and `npm run build` (type check): since Next 16, `next build` no longer lints.
 - Node 26 is pinned (`.nvmrc`, `engines.node`, which Vercel follows): run `nvm use` first.
+- Next.js 16 changed many APIs: before using one, read the docs bundled with the installed version in `node_modules/next/dist/docs/` rather than relying on memory.
+- `next.config.ts` turns off `agentRules` and `experimental.agentUpgrade` so that `next dev` doesn't write an `AGENTS.md`; keep it that way.
 - ESLint stays on 9 and TypeScript on 6.0: `eslint-config-next` and its plugins don't accept ESLint 10 or TypeScript ≥ 6.1 yet. Check their peer ranges before bumping either.
 
 ## Conventions
