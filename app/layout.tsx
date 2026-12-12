@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
-import {
-  Geist,
-  Geist_Mono,
-  Quattrocento,
-  Cinzel_Decorative,
-} from "next/font/google";
+import { Quattrocento, Cinzel_Decorative } from "next/font/google";
 import "./globals.css";
 import NavBar from "./components/navbar/navbar";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import ImgAccueil from "@/public/home/trio_accueil.webp";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_DESCRIPTION,
+  SOCIAL_LINKS,
+  rootOpenGraph,
+} from "./seo";
 
 const quattrocento = Quattrocento({
   variable: "--font-quattrocento",
@@ -31,11 +25,50 @@ const cinzelDecorative = Cinzel_Decorative({
 });
 
 export const metadata: Metadata = {
-  title: "Popsicle Sisters",
-  description: "Popsicle Sisters Website, done by Guillaume Beuriot.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: rootOpenGraph,
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: "/favicon.ico",
   },
+};
+
+// Structured data for search engines (schema.org). No email here, on purpose.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  genre: ["Swing", "Jazz"],
+  image: new URL(ImgAccueil.src, SITE_URL).href,
+  sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.youtube],
+  makesOffer: [
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Concerts et animations musicales",
+        description:
+          "Concerts, petits sets musicaux et happenings pour festivals, mariages, séminaires et célébrations, sur bande-son ou accompagnés de musiciens.",
+      },
+    },
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Répertoire de Noël",
+        description:
+          "Un répertoire de Noël pour célébrer les fêtes de fin d'année en chanson.",
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -44,13 +77,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <link rel="icon" href="/favicon.ico" />
+    <html lang="fr">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${quattrocento.variable} ${cinzelDecorative.variable} antialiased`}
+        className={`${quattrocento.variable} ${cinzelDecorative.variable} antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <NavBar />
-        {children}
+        <main>{children}</main>
       </body>
     </html>
   );

@@ -5,6 +5,22 @@ const nextConfig: NextConfig = {
     // Every <Image> uses quality={80}; Next 16 only allows 75 by default.
     qualities: [80],
   },
+  // The gallery used to be one page with ?tab=photos|videos: keep old links working.
+  async redirects() {
+    return [
+      {
+        source: "/gallery",
+        has: [{ type: "query", key: "tab", value: "videos" }],
+        destination: "/gallery/videos",
+        permanent: true,
+      },
+      {
+        source: "/gallery",
+        destination: "/gallery/photos",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

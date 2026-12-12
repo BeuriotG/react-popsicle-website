@@ -5,11 +5,14 @@ import { GiHamburgerMenu } from "react-icons/gi";
 import logo from "@/public/logo/Black and White Minimalist Professional Initial Logo 3.png";
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [mouseOver, setMouseOver] = useState(false);
+  // One <h1> per page: the brand is the heading only on the home page.
+  const Brand = usePathname() === "/" ? "h1" : "p";
 
   useEffect(() => {
     const handleResize = () => {
@@ -34,7 +37,7 @@ export default function NavBar() {
   const openMenu = () => setIsOpen(!isOpen);
 
   return (
-    <div className={styles.navbar}>
+    <header className={styles.navbar}>
       <div>{/* inner spacing */}</div>
       <Image
         alt="logo"
@@ -44,10 +47,11 @@ export default function NavBar() {
         className="absolute"
       ></Image>
 
-      <h1 className={styles.h1}>
+      <Brand className={styles.h1}>
         POPSICLE <span className="font-cinzel">SISTERS</span>
-      </h1>
-      <div
+      </Brand>
+      <nav
+        aria-label="Navigation principale"
         className={isOpen ? styles.navbar_links_mobile : styles.navbar_links}
       >
         <Link className="font-cinzel underline" href={`/`}>
@@ -57,7 +61,7 @@ export default function NavBar() {
           PRESTATIONS
         </Link>
         {isMobile && (
-          <Link className="font-cinzel underline" href={`/gallery?tab=photos`}>
+          <Link className="font-cinzel underline" href={`/gallery/photos`}>
             GALERIE
           </Link>
         )}
@@ -71,14 +75,14 @@ export default function NavBar() {
           >
             <Link
               className="font-cinzel underline"
-              href={`/gallery?tab=photos`}
+              href={`/gallery/photos`}
             >
               GALERIE
             </Link>
             {mouseOver && (
               <div className={styles.dropdown}>
-                <Link href={`/gallery?tab=photos`}>Photos</Link>
-                <Link href={`/gallery?tab=videos`}>Videos</Link>
+                <Link href={`/gallery/photos`}>Photos</Link>
+                <Link href={`/gallery/videos`}>Vidéos</Link>
               </div>
             )}
           </div>
@@ -86,12 +90,12 @@ export default function NavBar() {
         <Link className="font-cinzel underline" href={`/contact`}>
           CONTACT
         </Link>
-      </div>
+      </nav>
       {isMobile && (
         <button onClick={openMenu} className={styles.menu}>
           <GiHamburgerMenu />
         </button>
       )}
-    </div>
+    </header>
   );
 }

@@ -4,12 +4,22 @@ import Button from "@/app/components/clipboard/clipboard";
 import { LuInstagram } from "react-icons/lu";
 import { LuYoutube } from "react-icons/lu";
 import styles from "./contact.module.css";
+import { pageMetadata, SOCIAL_LINKS } from "@/app/seo";
+
+export const metadata = pageMetadata({
+  title: "Contact",
+  description:
+    "Contactez les Popsicle Sisters pour un devis de prestation sur mesure, et suivez le trio vocal swing et jazz sur Instagram et YouTube.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <article className={styles.contactPage}>
+      <h1 className="sr-only">Contacter les Popsicle Sisters</h1>
       <Image
         src={ImgContact}
+        sizes="(max-width: 480px) 100vw, 450px"
         alt="Betty tient un téléphone"
         placeholder="blur"
         quality={80}
@@ -21,7 +31,7 @@ export default function ContactPage() {
         <br />
         <a
           className={styles.list}
-          href="https://www.instagram.com/popsicle_sisters/"
+          href={SOCIAL_LINKS.instagram}
           rel="noreferrer"
           target="_blank"
         >
@@ -30,7 +40,7 @@ export default function ContactPage() {
         </a>
         <a
           className={styles.list}
-          href="https://www.youtube.com/@PopsicleSisters"
+          href={SOCIAL_LINKS.youtube}
           rel="noreferrer"
           target="_blank"
         >

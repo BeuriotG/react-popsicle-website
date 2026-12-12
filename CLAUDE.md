@@ -12,18 +12,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - All copy and image `alt` text are in French.
 - `@/*` maps to the repo root (there is no `src/`), so imports look like `@/public/...` and `@/app/...`.
-- Images are imported as modules from `@/public/<page>/` (not referenced by URL string) so `next/image` can optimize them, with `quality={80}` and `placeholder="blur"`.
+- Images are imported as modules from `@/public/<page>/` (not referenced by URL string) so `next/image` can optimize them, with `quality={80}` and `placeholder="blur"`. Always give a `sizes` matching the CSS layout: the originals are up to 5000 px / 4 MB, and without `sizes` the browser downloads near-full-size files.
 - Tailwind v4 has no config file; theme tokens go in the `@theme inline` block of `app/globals.css`.
 - Use the font helper classes from `app/globals.css` (`cinzelDecorative`, `quattrocento`, `font-cinzel`, `font-quattrocento`) rather than redefining fonts.
 - Add `"use client"` only to interactive components; pages stay server components.
 
+## SEO
+
+- Site URL, name, description, social links and the list of pages live in `app/seo.ts`. A new public page needs an entry in `PAGES` (it feeds `app/sitemap.ts`).
+- Page metadata goes through `pageMetadata()` from `app/seo.ts`: a page that sets `openGraph` replaces the layout's whole object (image included), so don't write `openGraph` by hand in a page.
+- One `<h1>` per page: the navbar brand is the `<h1>` only on `/`; other pages provide their own (`sr-only` when the design has no visible title).
+- The `MusicGroup` JSON-LD in `app/layout.tsx` deliberately leaves out the email.
+- Old `/gallery?tab=photos|videos` URLs are permanently redirected in `next.config.ts`; keep those redirects.
+
 ## Gotchas
 
 - `images.qualities: [80]` in `next.config.ts` must stay in sync with the `quality` prop: Next 16 only allows the listed values and silently rounds others to the closest one.
-- Gallery tabs: only `?tab=photos` shows photos; a missing or unknown `tab` shows **videos**. The navbar links to `/gallery?tab=photos`, but the home carousel links to bare `/gallery`, so it opens on videos.
-- `app/gallery/page.tsx` is fully client-side because of `useSearchParams`, and must stay wrapped in `<Suspense>`.
 - The mobile breakpoint is `900px`, set in two places: the navbar decides it in JS (`window.innerWidth <= 900`), and the CSS modules use `@media (max-width: 900px)`. Change both together.
-- `<html lang="en">` in `app/layout.tsx` despite French content.
 - The `*:Zone.Identifier` files under `public/` are Windows download metadata, not assets.
 
 ## Secrets
